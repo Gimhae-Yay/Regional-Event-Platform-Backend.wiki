@@ -1,7 +1,7 @@
 <html>
 <body>
 <!--StartFragment-->
-<p> 작성자: <a href="https://github.com/minkim11">@minkim11</a></p>
+<p> 담당자: <a href="https://github.com/minkim11">@minkim11</a></p>
 <h2>구현한 기능</h2>
 <p>기존에는 Refresh Token을 Redis에서 <code>jti</code>·<code>familyId</code> 기준으로 관리하고, 재발급마다 기존 Token을 소비한 뒤 새 Access Token과 Refresh Token을 함께 발급·교체했습니다.</p>
 <p>이번에는 Rotation과 Redis 상태를 제거했습니다. 로그인 시 15분 Access Token과 14일 Refresh Cookie를 발급하고, 재발급은 Refresh Token 검증·활성 회원 확인 뒤 새 Access Token만 반환합니다. Refresh Cookie는 교체하지 않아 같은 Token으로 반복·다중 탭 재발급이 가능합니다.</p>
